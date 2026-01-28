@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>CUADRILLA ALTA SEÑOR DE PASIÓN</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: #fff;
+  margin: 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.contenedor {
+  display: flex;
+  gap: 30px;
+}
+
+/* CUADRÍCULA */
+.grid {
+  display: grid;
+  grid-template-columns: 180px repeat(5, 120px);
+  grid-template-rows: 60px repeat(16, 180px);
+  gap: 5px;
+}
+
+/* COLUMNAS */
+.titulo {
+  background: #444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* FILAS */
+.fila {
+  background: #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* CELDAS */
+.celda {
+  background: #fff;
+  border: 1px solid #666;
+  position: relative;
+}
+
+.celda img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: grab;
+}
+
+/* IMÁGENES BASE */
+.imagenes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 900px;
+  overflow-y: auto;
+}
+
+.imagenes img {
+  width: 100px;
+  border: 2px solid #444;
+  background: #fff;
+  cursor: grab;
+}
+</style>
+</head>
+
+<body>
+
+<h1>CUADRILLA ALTA SEÑOR DE PASIÓN</h1>
+
+<div class="contenedor">
+
+  <div class="grid" id="grid"></div>
+
+  <div class="imagenes" id="imagenesBase"></div>
+
+</div>
+
+<p>Arrastra desde la base o entre celdas · Doble clic para quitar</p>
+
+<script>
+// ==================== COLUMNAS Y FILAS ====================
+const columnas = [
+  "",
+  "COSTERO IZQUIERDO",
+  "FIJADOR IZQUIERDO",
+  "CORRIENTE",
+  "FIJADOR DERECHO",
+  "COSTERO DERECHO"
+];
+
+const filas = [
+  "1ª ALTA","1ª ALTA PICOS",
+  "2ª ALTA","2ª ALTA PICOS",
+  "3ª ALTA","3ª ALTA PICOS",
+  "4ª ALTA","4ª ALTA PICOS",
+  "5ª ALTA","5ª ALTA PICOS",
+  "6ª ALTA","6ª ALTA PICOS",
+  "7ª ALTA","7ª ALTA PICOS",
+  "8ª ALTA","8ª ALTA PICOS"
+];
+
+// ==================== GENERAR CABECERA ====================
+const grid = document.getElementById("grid");
+columnas.forEach(texto => {
+  const div = document.createElement("div");
+  div.className = "titulo";
+  div.textContent = texto;
+  grid.appendChild(div);
+});
+
+// ==================== GENERAR FILAS Y CELDAS ====================
+let imagenActual = null;
+
+filas.forEach(nombre => {
+  const f = document.createElement("div");
+  f.className = "fila";
+  f.textContent = nombre;
+  grid.appendChild(f);
+
+  for (let i = 0; i < 5; i++) {
+    const c = document.createElement("div");
+    c.className = "celda";
+
+    // Permitir soltar
+    c.addEventListener("dragover", e => e.preventDefault());
+
+    // Soltar imagen
+    c.addEventListener("drop", () => {
+      if (imagenActual) {
+        c.innerHTML = "";
+        c.appendChild(imagenActual);
+      }
+    });
+
+    // Borrar imagen con doble clic
+    c.addEventListener("dblclick", () => c.innerHTML = "");
+
+    grid.appendChild(c);
+  }
+});
+
+// ==================== GENERAR IMÁGENES BASE AUTOMÁTICAMENTE ====================
+const imagenesBase = document.getElementById("imagenesBase");
+
+// Cambia aquí los nombres exactos de tus imágenes
+const imagenes = [];
+for(let i=1; i<=20; i++){
+    imagenes.push(`imagenes/foto${i}.jpg`);
+}
+
+// Crear etiquetas img
+imagenes.forEach(src => {
+    const img = document.createElement("img");
+    img.src = src;
+    img.draggable = true;
+    img.addEventListener("dragstart", e => {
+        imagenActual = e.target;
+    });
+    imagenesBase.appendChild(img);
+});
+</script>
+
+</body>
+</html>
